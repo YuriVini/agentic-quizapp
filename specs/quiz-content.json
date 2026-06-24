@@ -1,0 +1,241 @@
+{
+  "categories": [
+    {
+      "id": "agent-fundamentals",
+      "title": "Agent Fundamentals",
+      "description": "Core concepts behind AI agents: tool use, the ReAct loop, planning, memory, and how autonomous systems reason and act.",
+      "icon": "robot",
+      "questionCount": 5,
+      "questions": [
+        {
+          "id": "agent-react-loop",
+          "categoryId": "agent-fundamentals",
+          "prompt": "In the ReAct (Reasoning + Acting) pattern, what does the agent interleave on each step of its loop?",
+          "options": [
+            { "id": "a", "text": "Reasoning traces (thoughts) with actions (tool calls), using observations to inform the next thought" },
+            { "id": "b", "text": "Two separate models that vote on the final answer" },
+            { "id": "c", "text": "Random exploration followed by fine-tuning of the base model" },
+            { "id": "d", "text": "Compression of the prompt to fit a smaller context window" }
+          ],
+          "correctOptionId": "a",
+          "explanation": "ReAct interleaves verbal reasoning ('Thought') with actions ('Act', e.g. a tool call) and feeds the resulting 'Observation' back into the next reasoning step. This thought-action-observation loop lets the model plan, use tools, and adjust based on real results rather than answering in a single shot.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "agent-tool-use",
+          "categoryId": "agent-fundamentals",
+          "prompt": "What is the primary purpose of giving an LLM agent access to 'tools' (function calling)?",
+          "options": [
+            { "id": "a", "text": "To permanently retrain the model on new data during the conversation" },
+            { "id": "b", "text": "To let the model take actions and fetch information it cannot produce reliably on its own, such as querying APIs, databases, or running code" },
+            { "id": "c", "text": "To reduce the model's temperature automatically" },
+            { "id": "d", "text": "To convert the model from a chat model into an embedding model" }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Tools (exposed via function calling) let an agent reach beyond its frozen weights, calling external systems like search, databases, calculators, or code execution. The model decides when to call a tool and with what arguments; the tool result is returned so the model can ground its response in real, current data.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "agent-autonomy-definition",
+          "categoryId": "agent-fundamentals",
+          "prompt": "Which characteristic most distinguishes an 'agent' from a single LLM prompt-and-response call?",
+          "options": [
+            { "id": "a", "text": "An agent always uses a larger model" },
+            { "id": "b", "text": "An agent can run multiple steps, decide which actions to take, and use feedback from the environment to pursue a goal" },
+            { "id": "c", "text": "An agent never makes mistakes because it self-corrects perfectly" },
+            { "id": "d", "text": "An agent requires no system prompt" }
+          ],
+          "correctOptionId": "b",
+          "explanation": "An agent operates in a loop: it plans, takes actions (often via tools), observes results, and iterates toward a goal with some autonomy. A plain prompt-and-response call produces one output with no follow-up actions or environmental feedback.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "agent-memory-types",
+          "categoryId": "agent-fundamentals",
+          "prompt": "In agent design, what is the difference between 'short-term' and 'long-term' memory?",
+          "options": [
+            { "id": "a", "text": "Short-term memory is the model's weights; long-term memory is the temperature setting" },
+            { "id": "b", "text": "Short-term memory is the context window of the current session; long-term memory persists information across sessions, often via an external store" },
+            { "id": "c", "text": "Short-term memory is the GPU cache; long-term memory is the tokenizer" },
+            { "id": "d", "text": "They are identical and the terms are interchangeable" }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Short-term (working) memory is what fits in the current context window during a session. Long-term memory persists knowledge beyond a single session, typically by writing to and retrieving from an external store such as a vector database or a file, so the agent can recall prior interactions or facts later.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "agent-human-in-the-loop",
+          "categoryId": "agent-fundamentals",
+          "prompt": "Why is a 'human-in-the-loop' checkpoint commonly added to autonomous agents that perform high-stakes actions?",
+          "options": [
+            { "id": "a", "text": "It speeds up token generation" },
+            { "id": "b", "text": "It lets a person review or approve consequential actions before they execute, reducing the risk of harmful or irreversible mistakes" },
+            { "id": "c", "text": "It is legally required for all software" },
+            { "id": "d", "text": "It increases the model's context window size" }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Agents can hallucinate or take wrong actions. A human-in-the-loop checkpoint pauses the agent at consequential or irreversible steps (e.g. sending money, deleting data) so a person can approve, edit, or reject the action, balancing autonomy with safety and accountability.",
+          "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "id": "prompt-engineering",
+      "title": "Prompt Engineering",
+      "description": "Techniques for guiding LLM behavior: few-shot examples, chain-of-thought, role and system prompts, and structuring instructions for reliable output.",
+      "icon": "sparkles",
+      "questionCount": 5,
+      "questions": [
+        {
+          "id": "prompt-few-shot",
+          "categoryId": "prompt-engineering",
+          "prompt": "What is 'few-shot prompting'?",
+          "options": [
+            { "id": "a", "text": "Sending the prompt only a few times to save on cost" },
+            { "id": "b", "text": "Including a small number of input/output examples in the prompt to demonstrate the desired task and format" },
+            { "id": "c", "text": "Limiting the model to a few output tokens" },
+            { "id": "d", "text": "Fine-tuning the model on a few thousand records" }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Few-shot prompting provides a handful of worked examples (shots) directly in the prompt so the model can infer the pattern, style, and format you want. It contrasts with zero-shot (no examples) and is a cheap way to improve accuracy and consistency without any training.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "prompt-chain-of-thought",
+          "categoryId": "prompt-engineering",
+          "prompt": "What does 'chain-of-thought' prompting encourage a model to do?",
+          "options": [
+            { "id": "a", "text": "Skip reasoning and answer instantly to save tokens" },
+            { "id": "b", "text": "Generate intermediate reasoning steps before giving a final answer, which often improves accuracy on multi-step problems" },
+            { "id": "c", "text": "Chain multiple separate API keys together" },
+            { "id": "d", "text": "Always respond in a single word" }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Chain-of-thought (CoT) prompting asks the model to 'think step by step', producing intermediate reasoning before the final answer. Working through sub-steps tends to improve performance on arithmetic, logic, and other multi-step tasks compared with demanding an immediate answer.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "prompt-system-role",
+          "categoryId": "prompt-engineering",
+          "prompt": "What is the main role of a 'system prompt' in a chat-based LLM application?",
+          "options": [
+            { "id": "a", "text": "It sets high-level instructions, persona, and constraints that govern the model's behavior across the conversation" },
+            { "id": "b", "text": "It is the only message the model is allowed to read" },
+            { "id": "c", "text": "It permanently changes the model's training weights" },
+            { "id": "d", "text": "It controls the network latency of the API" }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The system prompt establishes the model's role, tone, rules, and overall behavior for the whole conversation, separate from individual user turns. It is where you put persona, guardrails, output-format requirements, and task framing so they persist as context for every reply.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "prompt-structured-output",
+          "categoryId": "prompt-engineering",
+          "prompt": "You need an LLM to return data your code can parse reliably. Which technique is most effective?",
+          "options": [
+            { "id": "a", "text": "Ask for a friendly paragraph and hope it is consistent" },
+            { "id": "b", "text": "Specify an exact output schema (e.g. JSON with named fields) and, when available, use the provider's structured-output or tool/function-calling mode to enforce it" },
+            { "id": "c", "text": "Raise the temperature so the output is more varied" },
+            { "id": "d", "text": "Send the request without any instructions about format" }
+          ],
+          "correctOptionId": "b",
+          "explanation": "For machine-readable results, define an explicit schema (such as JSON with named keys and types) in the prompt, and prefer structured-output or function-calling features that constrain the model to valid JSON. This makes parsing reliable; vague natural-language requests and high temperature both increase format drift.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "prompt-specificity",
+          "categoryId": "prompt-engineering",
+          "prompt": "A model keeps producing vague, off-target answers. Which prompt change is most likely to help?",
+          "options": [
+            { "id": "a", "text": "Remove all context to keep the prompt short" },
+            { "id": "b", "text": "Add clear, specific instructions, relevant context, constraints, and an example of the desired output" },
+            { "id": "c", "text": "Repeat the same question several times in the prompt" },
+            { "id": "d", "text": "Switch the prompt language to all uppercase" }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Vague outputs usually come from underspecified prompts. Adding precise instructions, relevant context, explicit constraints, and a concrete example of the target output gives the model the signal it needs. Specificity and good context beat tricks like shouting in caps or stripping away useful information.",
+          "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "id": "model-selection",
+      "title": "Model Selection",
+      "description": "Choosing the right model and settings for the job: capability vs. cost vs. latency tradeoffs, context windows, temperature, and retrieval-augmented generation.",
+      "icon": "scale",
+      "questionCount": 5,
+      "questions": [
+        {
+          "id": "model-temperature",
+          "categoryId": "model-selection",
+          "prompt": "What does the 'temperature' sampling parameter control in an LLM?",
+          "options": [
+            { "id": "a", "text": "The physical temperature of the GPU running the model" },
+            { "id": "b", "text": "The randomness of the output: lower values make responses more deterministic and focused, higher values make them more varied and creative" },
+            { "id": "c", "text": "The maximum number of tokens the model can output" },
+            { "id": "d", "text": "The size of the model's training dataset" }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Temperature scales the probability distribution over next tokens. A low temperature (near 0) makes the model pick high-probability tokens, producing focused, repeatable output ideal for extraction or code. A higher temperature flattens the distribution, increasing diversity and creativity at the cost of consistency.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "model-context-window",
+          "categoryId": "model-selection",
+          "prompt": "What is a model's 'context window'?",
+          "options": [
+            { "id": "a", "text": "The maximum amount of text (tokens) the model can consider at once, including the prompt and the generated output" },
+            { "id": "b", "text": "The GUI window where you type the prompt" },
+            { "id": "c", "text": "The time window during which the API key is valid" },
+            { "id": "d", "text": "The number of users who can call the model simultaneously" }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The context window is the token budget the model can attend to in a single request, covering the system prompt, conversation history, retrieved documents, and the response. Exceeding it forces truncation or summarization, so managing what goes into the window is a core part of building reliable LLM apps.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "model-rag-purpose",
+          "categoryId": "model-selection",
+          "prompt": "What problem does Retrieval-Augmented Generation (RAG) primarily solve?",
+          "options": [
+            { "id": "a", "text": "It eliminates the need for any prompt" },
+            { "id": "b", "text": "It grounds the model's answers in relevant external documents fetched at query time, reducing hallucination and providing up-to-date or private knowledge the model was not trained on" },
+            { "id": "c", "text": "It permanently increases the model's parameter count" },
+            { "id": "d", "text": "It makes the model run without any compute" }
+          ],
+          "correctOptionId": "b",
+          "explanation": "RAG retrieves relevant chunks from an external knowledge source (often a vector database) and inserts them into the prompt so the model answers from grounded, current, or proprietary data rather than its frozen training. This reduces hallucination and lets you update knowledge without retraining the model.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "model-cost-latency-tradeoff",
+          "categoryId": "model-selection",
+          "prompt": "You are building a high-volume feature that classifies short support messages into a few fixed categories. Which model choice is usually the best fit?",
+          "options": [
+            { "id": "a", "text": "Always use the largest, most capable (and most expensive) model for every request" },
+            { "id": "b", "text": "Use a smaller, faster, cheaper model that is sufficient for the task, reserving larger models for genuinely harder requests" },
+            { "id": "c", "text": "Avoid LLMs entirely and require manual classification" },
+            { "id": "d", "text": "Pick a model at random for each request" }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Model selection is a capability-vs-cost-vs-latency tradeoff. A narrow, well-defined task like short-text classification rarely needs a frontier model; a smaller, faster, cheaper model usually meets the quality bar at much lower cost and latency. Routing only the hard cases to a larger model is a common, efficient pattern.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "model-hallucination",
+          "categoryId": "model-selection",
+          "prompt": "In the context of LLMs, what is a 'hallucination'?",
+          "options": [
+            { "id": "a", "text": "When the model outputs content that is fluent and confident but factually incorrect or fabricated" },
+            { "id": "b", "text": "When the model refuses to answer a question" },
+            { "id": "c", "text": "When the API returns a network timeout" },
+            { "id": "d", "text": "When the model echoes the prompt back verbatim" }
+          ],
+          "correctOptionId": "a",
+          "explanation": "A hallucination is plausible-sounding output that is not grounded in fact, such as invented citations, APIs, or statistics. Because models generate the most likely next tokens rather than verified truth, mitigations like RAG, tool use for facts, and asking the model to cite sources are used to reduce it.",
+          "difficulty": "easy"
+        }
+      ]
+    }
+  ]
+}
